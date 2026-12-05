@@ -114,21 +114,60 @@ terms at order time.
 
 | Option | Custom design needed | Coherent TX/RX | Notes |
 |---|---|---|---|
-| **1. ADI EVAL-CN0566 "Phaser"** (10.0–10.5 GHz, Raspberry Pi hat, PlutoSDR IF ~2.2 GHz) | None for RF; software only | Yes (one LO for TX and RX) | Best first step. FMCW demos already exist. TX output is low power, and the on-board 8-element array is receive-only. Swap Pluto for the LimeSDR (2.2 GHz IF is in range) or keep Pluto. |
-| **2. CN0566 + connectorised PA + dish/horn** | Interconnect, bias sequencer and rotating-head interface board | Yes | Gets range by bolting a Kuhne 2W C (or similar) on the TX port and a separate RX antenna. Least custom design that is still a radar. |
+| **1. ADI EVAL-CN0566 "Phaser"** (10.0–10.5 GHz RX; TX path reported as 10.0–10.3 GHz; PlutoSDR IF ~2.2 GHz) | None for RF; software only | Common onboard LO | Best first step. FMCW demos exist. The 8-element patch array is receive-only; TX uses a separate output and antenna. The kit includes a Raspberry Pi 4 and PlutoSDR. |
+| **2. CN0566 + connectorised PA + TX horn** | Interconnect, PA power/sequencing and rotating-head interface board | Common onboard LO | CN0566's integrated 8-element array is the receiver, so a separate RX antenna is not needed. Verify TX output power and exact PA drive/band compatibility before purchase. |
 | **3. Connectorised Mini-Circuits-style chain** (e.g. ZX05-153MH-S+ 3.2–15 GHz mixers, ZX60-series amplifiers, cavity BPFs, LMX2595 or ADF4371-class synth module) | Only a power/control board | Yes, if one LO is split | Flexible and easy to measure; bulky and lossy, with many SMA joints that are a reliability risk when spinning. |
 | **4. Two Kuhne MKU 10 G5 + PA** | Interface board | No (coherent on receive only) | See the [Kuhne evaluation](../../docs/kuhne-mku-10-g5-evaluation.md); amateur-only sales terms. |
 | **5. This custom single board** | Full X-band PCB, filters and EM simulation | Yes, full duplex | Best final performance and size; highest risk and needs ≥12 GHz test equipment. |
 
 **Recommendation:**
-- **Buy the CN0566 first**, together with the off-board PA (option 2), to
-  prove the signal chain, the software and the scan mechanics.
+- **Buy the CN0566 kit first** to prove the receive chain, software and
+  scanning mechanics. Add the PA and TX horn only after checking the TX
+  frequency range, output level and PA drive requirement.
 - **Design the rotating-head interface board**: PoE/48 V power, motor
   driver, PA sequencing and TX inhibit. This is the only board needed early,
   and it is all low-frequency work.
 - **Move to option 5 only after measurements** show exactly which CN0566
   limits matter for rain detection: TX power path, IF bandwidth and
   receive-only array.
+
+## Option 2 cost estimate (Australia, 5 December 2026)
+
+The practical low-custom-design arrangement is the CN0566 kit as the
+receiver/SDR platform, plus an external 2 W amplifier and a separate transmit
+horn. The CN0566 kit already has an 8-element receive array; buying a second
+RX antenna is optional, not part of this base estimate. Prices below are
+indicative, not quotations. The installed-head allowances are planning
+estimates and need vendor quotes.
+
+| Item | Estimate (AUD, GST included where applicable) | Basis |
+|---|---:|---|
+| ADI EVAL-CN0566-RPIZ kit | $5,070 | Element14 Australia lists $4,606.95 ex GST ($5,067.65 inc GST). Kit contents include CN0566, Raspberry Pi 4, PlutoSDR, SD card, PSU, cables, motion source and tripod. |
+| Kuhne MKU PA 3CM-2W C | $850–1,050 landed allowance | Manufacturer lists €479 incl. German VAT, shipping extra. Estimate assumes export VAT treatment, freight and Australian import GST; get a written export quote. |
+| 10 GHz transmit horn | $450–700 allowance | Marketplace listing for a WR-90 horn covering 8.2–12.5 GHz, 10 dBi, SMA-F option at US$240; freight, GST and adapter compatibility not confirmed. |
+| Short X-band coax, SMA adapters, rated attenuator/load and mounting hardware | $300–600 allowance | Budget allowance; use microwave-rated parts and observe the PA's maximum input. |
+| PA 12 V supply/bias wiring and thermal interface | $100–250 allowance | Bench supply may already be available; installed PoE conversion is counted below. |
+| **Bench RF setup subtotal** | **$6,770–7,670** | Does not include microwave test equipment or a custom driver amplifier. |
+| PoE injector/PD conversion, Ethernet-capable rotary coupling and wiring | $300–900 allowance | Installation design and power budget still need to be specified. |
+| Azimuth/elevation drive, encoders/controller and structural mount | $800–2,000 allowance | Depends heavily on wind load, sweep speed and chosen motors/gearing. |
+| Radome, seals, weatherproof cable entries and internal brackets | $500–1,500 allowance | Must be sized around the antenna pattern and mechanical sweep. |
+| **Indicative rotating-head total, excluding tower and installation** | **$8,370–12,070** | Before contingency, approvals, or RF test equipment. |
+
+**Important technical gate:** the CN0566 circuit note describes its TX
+upconversion range as 10.0–10.3 GHz, while its receive array covers
+10.0–10.5 GHz. This does not cover the full 10.0–10.5 GHz TX band. Also, the
+Kuhne PA is a 10.0–10.5 GHz amplifier, but its acceptable drive level must be
+matched to the measured CN0566 TX output; the estimate does not include an
+X-band driver if one is needed. First measure the CN0566 TX output into a
+rated load with a suitable attenuator and power sensor, then confirm the PA
+drive and gain budget with Kuhne. No antenna transmission is implied or
+authorised by this cost estimate.
+
+**Price/source links:** [CN0566 circuit note and kit contents](https://www.analog.com/en/resources/reference-designs/circuits-from-the-lab/cn0566.html);
+[Element14 Australia kit listing](https://au.element14.com/analog-devices/eval-cn0566-rpiz/evaluation-brd-phased-array-beamforming/dp/4206237);
+[Kuhne current product listing](https://shop.kuhne-electronic.com/kuhne/en/shop/amateur-radio/new/?page=1);
+[indicative WR-90 horn listing](https://www.ebay.com/itm/397681373869);
+[RBA exchange-rate feed](https://www.rba.gov.au/rss/rss-cb-exchange-rates.xml) (4 December 2026: 1 AUD = USD 0.6604, EUR 0.6108).
 
 ## Development stages
 
