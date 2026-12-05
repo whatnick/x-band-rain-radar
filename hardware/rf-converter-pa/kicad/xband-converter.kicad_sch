@@ -1,0 +1,34 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "6f0c3a52-4b7e-4e1a-9a3d-1c2b5e8d7a01")
+	(paper "A3")
+	(title_block
+		(title "X-band converter and amplifier stage")
+		(date "2026-12-05")
+		(rev "0.0-scaffold")
+		(company "whatnick / x-band-rain-radar")
+		(comment 1 "Concept scaffold only - no circuit captured or validated")
+		(comment 2 "See ../parts-selection.md for candidate parts")
+		(comment 3 "Licence: Apache-2.0")
+	)
+	(lib_symbols)
+	(text "BLOCK PLAN (not yet captured):\n1. Reference: shared 10 MHz to LimeSDR and LO synthesiser\n2. LO: LMX2595 synthesiser, filtered, split to TX and RX mixers\n3. TX: LimeSDR IF -> filter -> LTC5552 upconverter -> image-reject BPF -> driver -> PA (QPM2637 or module) -> coupler/detector -> circulator\n4. RX: circulator -> limiter -> LNA (CMD319C3 or QPM2637 RX) -> BPF -> LTC5552 downconverter -> IF gain -> LimeSDR RX\n5. Control: PA bias sequencing, fail-safe TX inhibit, temperature and forward/reverse power monitoring"
+		(exclude_from_sim no)
+		(at 25.4 38.1 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left top)
+		)
+		(uuid "6f0c3a52-4b7e-4e1a-9a3d-1c2b5e8d7a02")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
