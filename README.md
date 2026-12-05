@@ -10,6 +10,13 @@ radome has been designed, built, certified or tested in this repository.
 Range and power figures are engineering hypotheses, not performance or
 deployment claims. No transmission is authorised by this document.
 
+## Initial ideation
+
+![Initial concept illustration of the mechanically scanned X-band radar](docs/images/initial-ideation.jpg)
+
+AI-generated starting-point illustration only; it is conceptual, not to scale,
+and does not represent a validated design.
+
 ## Architecture
 
 The working concept puts the SDR, converter, power amplifier and antenna on
