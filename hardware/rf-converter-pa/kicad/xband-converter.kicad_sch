@@ -14,7 +14,7 @@
 		(comment 3 "Licence: Apache-2.0")
 	)
 	(lib_symbols)
-	(text "BLOCK PLAN (not yet captured):\n1. Reference: shared 10 MHz to LimeSDR and LO synthesiser\n2. LO: LMX2595 synthesiser, filtered, split to TX and RX mixers\n3. TX: LimeSDR IF -> filter -> LTC5552 upconverter -> image-reject BPF -> driver -> PA (QPM2637 or module) -> coupler/detector -> circulator\n4. RX: circulator -> limiter -> LNA (CMD319C3 or QPM2637 RX) -> BPF -> LTC5552 downconverter -> IF gain -> LimeSDR RX\n5. Control: PA bias sequencing, fail-safe TX inhibit, temperature and forward/reverse power monitoring"
+	(text "BLOCK PLAN (not yet captured) - see ../single-board-design.md:\n1. Reference: 10 MHz in, buffered to LMX2595 and LimeSDR\n2. LO: one LMX2595 at 8.95 GHz, RFoutA to TX mixer, RFoutB to RX mixer (common-LO coherence)\n3. TX: Lime TX 1.2 GHz -> LPF -> HMC8038 IF blanking -> LTC5552 up -> BPF -> ADRF5020 RF blanking -> driver (TBD) -> BPF -> coupler/LTC5596 -> TX OUT to PA\n4. RX: RX IN -> ADRF5020 blanking -> CMD319C3 LNA -> BPF -> LTC5552 down -> IF BPF -> HMC8411 -> Lime RX\n5. Control: MCU over USB, PA enable/sequencing, fail-safe TX inhibit, TMP sensors, detector ADC"
 		(exclude_from_sim no)
 		(at 25.4 38.1 0)
 		(effects

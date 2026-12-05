@@ -15,6 +15,9 @@ VAT); recheck before ordering and obtain Australian pricing.
 
 ## Route B: custom KiCad board (this branch)
 
+Design concept and how it removes the Kuhne limitations:
+[single-board-design.md](single-board-design.md).
+
 | Function | Candidate | Key facts | Snapshot |
 |---|---|---|---|
 | LO synthesiser | TI LMX2595RHAT | PLL/VCO to 20 GHz | 2,521 stock, 265.95 |
