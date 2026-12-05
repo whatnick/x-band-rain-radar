@@ -3,3 +3,6 @@
 _autosave-*
 ~*.lck
 fp-info-cache
+# Manufacturer documents: fetch locally, do not redistribute
+docs/datasheets/**/*.pdf
+docs/datasheets/**/*.png

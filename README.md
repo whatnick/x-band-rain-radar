@@ -54,6 +54,7 @@ phase-noise budget. Neither architecture is yet selected by experiment.
 | [Power and networking](docs/power-networking.md) | PoE, 5G link, power budget and variants |
 | [Safety and regulatory](docs/safety-regulatory.md) | RF, electrical, site and licensing gates |
 | [Validation roadmap](docs/validation.md) | Evidence needed before integration and deployment |
+| [Kuhne MKU 10 G5 evaluation](docs/kuhne-mku-10-g5-evaluation.md) | Off-the-shelf 10 GHz transverter/PA route and extra parts |
 | [References](docs/references.md) | Presentation, prior work and technical sources |
 
 `hardware/`, `mechanical/`, `firmware/`, `software/` and `tests/` are reserved

@@ -9,7 +9,8 @@ VAT); recheck before ordering and obtain Australian pricing.
 
 | Part | Key facts | Price | Fit / risks |
 |---|---|---|---|
-| Kuhne MKU 10 G5 transverter | 10.0–10.5 GHz RF, 28–440 MHz IF, ≥200 mW out, 13.8 V | €749 | LimeSDR drives the IF directly. Confirm usable IF/RF bandwidth for a 20 MHz chirp, LO phase noise, external 10 MHz lock and TX/RX switching time. Amateur PTT sequencing is usually millisecond-scale, so it suits FMCW with separate TX/RX antennas better than microsecond pulses. Needs an external PA for ~4 W. |
+| Kuhne MKU 10 G5 transverter (×2) | 10.0–10.5 GHz RF, 28–440 MHz IF, 70 MHz usable bandwidth, ≥200 mW out, 1.3 dB NF, 10 MHz ref input | €749 each (€629 net) | Half-duplex: one shared IF port and 20–99 ms sequencing. Use two units (TX held / RX held) on a shared reference with separate antennas and pulse compression. See the [detailed evaluation](../../docs/kuhne-mku-10-g5-evaluation.md). |
+| Kuhne MKU PA 3CM-2W C | 10.0–10.5 GHz, ≥2 W, 20 dB gain, class A, ≤1.5 A, max input +20 dBm | €505 (€424 net) | Matching PA; pad the +23 dBm transverter output. Kuhne sells MKU parts only to licensed amateurs. |
 | Down East Microwave 10368CK kit | 10 GHz, 10 mW, <3.5 dB NF, separate TX/RX, Q5 DigiLO synthesiser, external reference input | US$550 | Kit aimed at 10368 MHz narrowband; separate TX/RX ports are convenient for FMCW. Low output needs driver + PA. |
 
 ## Route B: custom KiCad board (this branch)
