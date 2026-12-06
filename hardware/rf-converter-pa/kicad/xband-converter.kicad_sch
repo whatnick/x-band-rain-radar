@@ -1,0 +1,34 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "6f0c3a52-4b7e-4e1a-9a3d-1c2b5e8d7a01")
+	(paper "A3")
+	(title_block
+		(title "X-band converter and amplifier stage")
+		(date "2026-12-05")
+		(rev "0.0-scaffold")
+		(company "whatnick / x-band-rain-radar")
+		(comment 1 "Concept scaffold only - no circuit captured or validated")
+		(comment 2 "See ../parts-selection.md for candidate parts")
+		(comment 3 "Licence: Apache-2.0")
+	)
+	(lib_symbols)
+	(text "BLOCK PLAN (not yet captured) - see ../single-board-design.md:\n1. Reference: 10 MHz in, buffered to LMX2595 and LimeSDR\n2. LO: one LMX2595 at 8.95 GHz, RFoutA to TX mixer, RFoutB to RX mixer (common-LO coherence)\n3. TX: Lime TX 1.2 GHz -> LPF -> HMC8038 IF blanking -> LTC5552 up -> BPF -> ADRF5020 RF blanking -> driver (TBD) -> BPF -> coupler/LTC5596 -> TX OUT to PA\n4. RX: RX IN -> ADRF5020 blanking -> CMD319C3 LNA -> BPF -> LTC5552 down -> IF BPF -> HMC8411 -> Lime RX\n5. Control: MCU over USB, PA enable/sequencing, fail-safe TX inhibit, TMP sensors, detector ADC"
+		(exclude_from_sim no)
+		(at 25.4 38.1 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left top)
+		)
+		(uuid "6f0c3a52-4b7e-4e1a-9a3d-1c2b5e8d7a02")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
