@@ -1,12 +1,15 @@
 # FreeCAD scan-head ideation
 
-Status: editable FreeCAD **concept assembly and scan animation**, not a
-manufacturing, structural, waterproofing or RF design. Built and checked in
-FreeCAD 26.3.0 using built-in Part and Spreadsheet only.
+Status: editable FreeCAD **concept assembly** with Blender studio renders,
+not a manufacturing, structural, waterproofing or RF design. CAD was built and
+checked in FreeCAD 26.3.0 using built-in Part and Spreadsheet only.
 
 ![300 mm parabolic radar concept](exports/assembly-overview.png)
 
-![Illustrative azimuth and elevation scan](exports/scan-animation.gif)
+[Watch the full-HD scan animation](exports/scan-animation.mp4) |
+[See the mechanism close-up](exports/mechanism-detail.png)
+
+![Blender preview of the illustrative azimuth and elevation scan](exports/scan-animation.gif)
 
 ## Deliverables
 
@@ -15,10 +18,15 @@ FreeCAD 26.3.0 using built-in Part and Spreadsheet only.
 - [STEP export](exports/scan-head-concept.step): neutral solid geometry at
   azimuth 30 degrees / elevation 25 degrees; STEP does not preserve the
   kinematics, Spreadsheet expressions or animation.
-- [Animated GIF](exports/scan-animation.gif): 144 frames, 12 seconds, two
-  complete azimuth turns with a smooth 5-to-85-to-5 degree elevation sweep.
+- [Blender-rendered MP4](exports/scan-animation.mp4): 1920 × 1080 at 24 fps,
+  two complete azimuth turns in 12 seconds and a smooth 5-to-85-to-5 degree
+  elevation sweep. The first shot shows the ghosted radome; the second
+  removes it to show the drive, reflector and feed. The inline GIF is a
+  smaller preview derived from the same render.
+- [Editable Blender scene](exports/scan-studio.blend): CAD-derived meshes,
+  keyframed azimuth and elevation, lights, materials and both cameras.
 - [Live FreeCAD animation macro](animate.FCMacro): run to start, rerun to
-  pause. Uses the same trajectory as the GIF. Speed is illustrative, not a
+  pause. Uses the same trajectory as the Blender animation. Speed is illustrative, not a
   motor command, torque calculation or radar scan-performance claim.
 - [Geometry checks](exports/validation.json),
   [GUI playback check](exports/gui-validation.json), and
@@ -85,12 +93,20 @@ checks pause/restart, restores the initial pose, saves appearance and closes
 its FreeCAD instance. Run it in a dedicated instance with no unsaved work.
 Check `exports\gui-validation.json` for the result.
 
-Generate the PNG/GIF from the same tessellated FreeCAD geometry with a
-separate Python environment containing [requirements-render.txt](requirements-render.txt):
+Generate the studio stills and frames from `exports/assembly-mesh.json`
+(the FreeCAD tessellation) with Blender 4.5 LTS and encode them with FFmpeg.
+Run from this directory, replacing `$blender` with the Blender executable:
 
 ```powershell
-python .\render_animation.py
+& $blender -b --python-exit-code 1 --python .\render_blender.py -- --output .\render-output
+ffmpeg -framerate 24 -start_number 1 -i .\render-output\frames\scan-%04d.png -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart .\render-output\scan-animation.mp4
+ffmpeg -i .\render-output\scan-animation.mp4 -filter_complex "[0:v]fps=12,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=192[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" -loop 0 .\render-output\scan-animation.gif
 ```
+
+Use `--draft --stills-only` for a quick composition check. The render output
+is separate from the CAD; only the final scene, stills, animation and metadata
+belong in `exports/`, not the frame sequence. The ghosted radome and studio
+materials are visualization choices, not material specifications.
 
 FreeCAD's core import initialises its Python environment, so the generator
 imports it before loading standard-library helpers. A portable official

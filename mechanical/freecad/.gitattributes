@@ -2,4 +2,6 @@
 exports/*.step -text -diff linguist-generated=true
 exports/*.png binary
 exports/*.gif binary
+exports/*.mp4 binary
+exports/*.blend binary
 exports/assembly-mesh.json -text -diff linguist-generated=true

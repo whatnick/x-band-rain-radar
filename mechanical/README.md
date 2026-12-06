@@ -8,6 +8,6 @@ IDs. The first concept is not a production design or site approval.
 
 The [FreeCAD assembly and animation](freecad/README.md) includes a 300 mm
 parabolic reflector, two-axis belt-drive/feedback envelopes, rotating
-electronics and a ghosted radome. Native CAD, STEP, a rendered animation,
+electronics and a ghosted radome. Native CAD, STEP, a Blender-rendered animation,
 generation scripts and sampled validation results are included. Motor-control
 electronics continue independently on their feature branch.

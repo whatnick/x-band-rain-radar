@@ -1,9 +1,11 @@
 {
-  "frames": 144,
+  "renderer": "Blender 4.5.9 LTS / BLENDER_EEVEE_NEXT",
+  "frames": 288,
+  "fps": 24,
   "duration_ms": 12000,
   "size": [
-    1100,
-    900
+    1920,
+    1080
   ],
   "azimuth_turns": 2,
   "elevation_range_deg": [
@@ -11,5 +13,9 @@
     85
   ],
   "trajectory": "scan_motion.scan_angles",
-  "geometry": "FreeCAD Part tessellation, assembly-mesh.json"
+  "geometry": "FreeCAD Part tessellation, assembly-mesh.json",
+  "shots": [
+    "Ghosted radome",
+    "Mechanism detail"
+  ]
 }
