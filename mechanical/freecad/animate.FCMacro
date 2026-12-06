@@ -1,0 +1,55 @@
+"""Open the assembly, restore concept colours and toggle live scan animation.
+
+Run again to stop; no changes are saved automatically.
+"""
+
+import FreeCAD as App
+import FreeCADGui as Gui
+
+import importlib.util
+from pathlib import Path
+import time
+
+from PySide import QtCore
+
+
+ROOT = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("radar_scan_motion", ROOT / "scan_motion.py")
+motion = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(motion)
+
+
+if hasattr(Gui, "_radar_scan_timer") and Gui._radar_scan_timer.isActive():
+    Gui._radar_scan_timer.stop()
+    App.Console.PrintMessage("Radar scan paused. Run macro again to restart.\n")
+else:
+    doc = next((document for document in App.listDocuments().values()
+                if Path(document.FileName) == ROOT / "scan-head-concept.FCStd"), None)
+    if doc is None:
+        doc = App.openDocument(str(ROOT / "scan-head-concept.FCStd"))
+    App.setActiveDocument(doc.Name)
+    for obj in doc.Objects:
+        if "ConceptColor" in obj.PropertiesList:
+            obj.ViewObject.ShapeColor = tuple(obj.ConceptColor[:3])
+            obj.ViewObject.Transparency = int(100 * (1 - obj.ConceptOpacity))
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+    start = time.monotonic()
+    timer = QtCore.QTimer()
+
+    def tick():
+        if doc.Name not in App.listDocuments():
+            timer.stop()
+            return
+        phase = (time.monotonic() - start) / motion.PERIOD_SECONDS
+        azimuth, elevation = motion.scan_angles(phase)
+        doc.Parameters.set(doc.Parameters.getCellFromAlias("azimuth_deg"), str(azimuth))
+        doc.Parameters.set(doc.Parameters.getCellFromAlias("elevation_deg"), str(elevation))
+        doc.recompute()
+        Gui.updateGui()
+
+    timer.timeout.connect(tick)
+    timer.start(round(1000 / motion.FRAMES_PER_SECOND))
+    Gui._radar_scan_timer = timer
+    Gui._radar_scan_tick = tick
+    App.Console.PrintMessage("Radar scan running; rerun macro to pause. Do not save an animated pose unless intended.\n")

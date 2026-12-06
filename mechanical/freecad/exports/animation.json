@@ -1,0 +1,15 @@
+{
+  "frames": 144,
+  "duration_ms": 12000,
+  "size": [
+    1100,
+    900
+  ],
+  "azimuth_turns": 2,
+  "elevation_range_deg": [
+    5,
+    85
+  ],
+  "trajectory": "scan_motion.scan_angles",
+  "geometry": "FreeCAD Part tessellation, assembly-mesh.json"
+}
