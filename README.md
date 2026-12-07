@@ -5,8 +5,9 @@ solid-state weather radar using a LimeSDR Mini 2.0 and Raspberry Pi.
 The intended experiment is a 10 GHz rotating radar for precipitation
 reflectivity and Doppler, inspired by earlier open weather-radar work.
 
-**Status: concept only.** No RF board, motor controller, antenna, software or
-radome has been designed, built, certified or tested in this repository.
+**Status: concept only.** A conceptual FreeCAD assembly and sweep animation
+are available; no production RF board, motor controller, antenna or radome
+has been built, certified or performance-tested in this repository.
 Range and power figures are engineering hypotheses, not performance or
 deployment claims. No transmission is authorised by this document.
 
@@ -51,14 +52,15 @@ phase-noise budget. Neither architecture is yet selected by experiment.
 | [System architecture](docs/architecture.md) | Interfaces, frequency plan and hardware boundaries |
 | [Radar performance](docs/radar-performance.md) | Resolution, scan timing, range and Doppler trade-offs |
 | [Mechanics and enclosure](docs/mechanics.md) | Rotary joints, radome, tower and elevation axis |
+| [FreeCAD assembly and animation](mechanical/freecad/README.md) | 300 mm parabolic concept, two-axis scan, native CAD and STEP |
 | [Power and networking](docs/power-networking.md) | PoE, 5G link, power budget and variants |
 | [Safety and regulatory](docs/safety-regulatory.md) | RF, electrical, site and licensing gates |
 | [Validation roadmap](docs/validation.md) | Evidence needed before integration and deployment |
 | [Kuhne MKU 10 G5 evaluation](docs/kuhne-mku-10-g5-evaluation.md) | Off-the-shelf 10 GHz transverter/PA route and extra parts |
 | [References](docs/references.md) | Presentation, prior work and technical sources |
 
-`hardware/`, `mechanical/`, `firmware/`, `software/` and `tests/` are reserved
-for future designs; their READMEs describe intended contents and interfaces.
+`hardware/`, `mechanical/`, `firmware/`, `software/` and `tests/` contain
+design workspaces and plans; their READMEs describe status and interfaces.
 See [hardware/README.md](hardware/README.md) for the planned boards.
 
 ## License

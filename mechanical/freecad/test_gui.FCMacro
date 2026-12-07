@@ -1,0 +1,55 @@
+"""Bounded GUI playback smoke test. Saves initial-pose appearance, then exits FreeCAD."""
+
+import FreeCAD as App
+import FreeCADGui as Gui
+
+import json
+from pathlib import Path
+
+from PySide import QtCore
+
+
+ROOT = Path(__file__).resolve().parent
+source = (ROOT / "animate.FCMacro").read_text(encoding="utf-8")
+namespace = {"__file__": str(ROOT / "animate.FCMacro"), "__name__": "__main__"}
+exec(compile(source, namespace["__file__"], "exec"), namespace)
+initial_angle = App.ActiveDocument.AzimuthStage.Placement.Rotation.Angle
+
+
+def verify_and_exit():
+    report = {}
+    try:
+        doc = App.ActiveDocument
+        assert Gui._radar_scan_timer.isActive()
+        observed = doc.AzimuthStage.Placement.Rotation.Angle
+        assert abs(observed - initial_angle) > 0.01, "Timer did not advance native placement"
+        # Stop, restart and stop using the public macro, not internal timer calls.
+        exec(compile(source, namespace["__file__"], "exec"), namespace)
+        assert not Gui._radar_scan_timer.isActive()
+        exec(compile(source, namespace["__file__"], "exec"), namespace)
+        assert Gui._radar_scan_timer.isActive()
+        exec(compile(source, namespace["__file__"], "exec"), namespace)
+        assert not Gui._radar_scan_timer.isActive()
+        doc.Parameters.set(doc.Parameters.getCellFromAlias("azimuth_deg"), "30")
+        doc.Parameters.set(doc.Parameters.getCellFromAlias("elevation_deg"), "25")
+        doc.recompute()
+        assert doc.Reflector300.ViewObject.ShapeColor[0] > 0.8
+        doc.save()
+        report = {"native_gui_macro": "passed",
+                  "timer_advanced_native_placement": True,
+                  "timer_start_stop_restart": "passed",
+                  "appearance_saved": True,
+                  "freecad_version": ".".join(App.Version()[:3])}
+        App.closeDocument(doc.Name)
+    except Exception as error:
+        report = {"error": str(error)}
+        if hasattr(Gui, "_radar_scan_timer"):
+            Gui._radar_scan_timer.stop()
+    finally:
+        (ROOT / "exports" / "gui-validation.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8"
+        )
+        Gui.getMainWindow().close()
+
+
+QtCore.QTimer.singleShot(2000, verify_and_exit)
