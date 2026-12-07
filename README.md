@@ -53,6 +53,7 @@ phase-noise budget. Neither architecture is yet selected by experiment.
 | [Radar performance](docs/radar-performance.md) | Resolution, scan timing, range and Doppler trade-offs |
 | [Mechanics and enclosure](docs/mechanics.md) | Rotary joints, radome, tower and elevation axis |
 | [FreeCAD assembly and animation](mechanical/freecad/README.md) | 300 mm parabolic concept, two-axis scan, native CAD and STEP |
+| [Azimuth bench controller](firmware/azimuth/README.md) | Continuous stepper drive, output encoder and Pi host tools |
 | [Power and networking](docs/power-networking.md) | PoE, 5G link, power budget and variants |
 | [Safety and regulatory](docs/safety-regulatory.md) | RF, electrical, site and licensing gates |
 | [Validation roadmap](docs/validation.md) | Evidence needed before integration and deployment |

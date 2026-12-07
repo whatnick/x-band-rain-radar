@@ -1,13 +1,15 @@
 # Pi azimuth/elevation controller: initial design brief
 
-Status: architecture and investigation only. No driver, pinout, schematic,
-HAT compliance, positioning accuracy or outdoor suitability is established.
+Status: architecture and a single-axis [bench controller](../../firmware/azimuth/README.md).
+No installed-system driver, schematic, HAT compliance, positioning accuracy
+or outdoor suitability is established.
 
 ## Parallel development
 
 - Electronics branch: `feature/pi-az-el-motor-control`.
 - Mechanical branch: `feature/freecad-scan-mechanics`.
-- Both start at merged main `7735d31`; neither depends on the other's commits.
+- Use the [merged mechanical concept](../../mechanical/freecad/README.md) for
+  azimuth/elevation datums; it does not prescribe a reduction or drive.
 - Keep electrical work here and in `firmware/`; mechanical ideation belongs
   under `mechanical/` on its branch. Agree interfaces before PCB placement.
 
@@ -19,9 +21,9 @@ lifetime are suitable. Do not select a motor from frame size alone.
 
 The Pi handles scan plans, networking and angle logging; a separate MCU
 generates step pulses, timestamps encoder readings, supervises faults and
-holds TX inhibit on reset or loss of the Pi heartbeat. Linux scheduling is
-not the motor pulse generator. A USB-connected controller is the initial
-bench interface; any final Pi-header/HAT interface remains undecided.
+will hold TX inhibit on reset or loss of the Pi heartbeat in the integrated
+controller. Linux scheduling is not the motor pulse generator. The bench
+uses a USB-to-UART adapter; the Pi-header/HAT interface remains undecided.
 
 For mechanical exploration, investigate the recent rotating-Pi/Ethernet-joint
 variant alongside the repository's fixed-Pi/USB-joint baseline. Do not mix

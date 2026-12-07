@@ -1,6 +1,6 @@
 # Firmware and gateware
 
-Reserved for SDR waveform/timing and optional FPGA processing, motor and
-encoder control, interlocks, power telemetry and watchdogs. No gateware or
-firmware exists yet. Any future hardware-timed gating must fail safe and be
-validated against the actual LimeSDR Mini 2.0 interfaces.
+The [azimuth bench controller](azimuth/README.md) implements continuous
+STEP/DIR rotation and output-axis encoder tracking on an RP2040 Pico.
+SDR waveform/timing, gateware, PA interlocks and power telemetry are still
+planned. Hardware-timed RF gating must be validated on the actual SDR.
