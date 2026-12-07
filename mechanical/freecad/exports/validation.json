@@ -1,0 +1,22 @@
+{
+  "status": "concept-only, not a fabrication or RF design",
+  "freecad_version": "26.3.0",
+  "units": "mm, degrees",
+  "objects": 52,
+  "solid_count": 52,
+  "all_shapes_valid": true,
+  "dish_diameter_mm": 300.0,
+  "dish_focal_length_mm": 120.0,
+  "dish_depth_mm": 46.875,
+  "focus_local_x_mm": 60.0,
+  "elevation_sample_step_deg": 5,
+  "conservative_radome_margin_mm": 43.061,
+  "moving_part_floor_margin_mm": 5.0,
+  "sampled_interference_checks": 285,
+  "limitations": [
+    "Selected-pair interference checks only; fasteners/drives/cables not qualified",
+    "Bounding-box radome checks sampled in elevation, not continuous motion",
+    "Single-feed mechanical concept; duplexing/isolation and RF design unresolved",
+    "No structural, thermal, waterproofing or manufacturing validation"
+  ]
+}
